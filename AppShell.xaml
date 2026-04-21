@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Planalto.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Planalto.Views"
+    Shell.FlyoutBehavior="Flyout"
+    Title="Restaurante Planalto">
+
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="#FF6B35" HeightRequest="150" Padding="20">
+            <VerticalStackLayout VerticalOptions="Center">
+                <Label Text="🍔" FontSize="40" HorizontalOptions="Center" TextColor="White"/>
+                <Label Text="Restaurante Planalto" 
+                       FontSize="18" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="White"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <ShellContent
+        Title="Login"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Route="login"
+        Shell.FlyoutItemIsVisible="False" />
+
+    <FlyoutItem Title="Cardápio" Icon="dotnet_bot.png">
+        <ShellContent
+            Title="Produtos"
+            ContentTemplate="{DataTemplate views:ProductListPage}"
+            Route="MainPage" />
+    </FlyoutItem>
+
+    <MenuItem Text="Sair" Clicked="OnLogoutClicked" />
+
+</Shell>

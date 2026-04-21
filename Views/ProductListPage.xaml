@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Planalto.ViewModels"
+             x:Class="Planalto.Views.ProductListPage"
+             x:DataType="viewmodels:ProductListViewModel"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,*">
+        
+        <!-- Header -->
+        <Frame Grid.Row="0" BackgroundColor="#FF6B35" CornerRadius="0" Padding="20" HasShadow="True">
+            <Label Text="Cardápio" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+        </Frame>
+
+        <!-- Products List -->
+        <RefreshView Grid.Row="1" 
+                     Command="{Binding LoadProductsCommand}"
+                     IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Products}"
+                          SelectionMode="Single"
+                          SelectedItem="{Binding SelectedProduct}">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+                
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="20" VerticalOptions="Center">
+                        <Label Text="Nenhum produto disponível" 
+                               FontSize="16" 
+                               TextColor="#999"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="15,5" 
+                               Padding="15" 
+                               BackgroundColor="White" 
+                               CornerRadius="10"
+                               HasShadow="True">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                                
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding Name}" 
+                                       FontSize="18" 
+                                       FontAttributes="Bold"
+                                       TextColor="#333"/>
+
+                                <Label Grid.Row="1" Grid.Column="0"
+                                       Text="{Binding Description}" 
+                                       FontSize="14" 
+                                       TextColor="#666"
+                                       LineBreakMode="WordWrap"/>
+
+                                <Label Grid.Row="2" Grid.Column="0"
+                                       Text="{Binding Category}" 
+                                       FontSize="12" 
+                                       TextColor="#999"
+                                       Margin="0,5,0,0"/>
+
+                                <Label Grid.Row="0" Grid.Column="1" Grid.RowSpan="3"
+                                       Text="{Binding Price, StringFormat='R$ {0:F2}'}" 
+                                       FontSize="20" 
+                                       FontAttributes="Bold"
+                                       TextColor="#FF6B35"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>
