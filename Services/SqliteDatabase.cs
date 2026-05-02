@@ -24,7 +24,6 @@ namespace Planalto.Services
             await _database.CreateTableAsync<Order>();
             await _database.CreateTableAsync<OrderItem>();
 
-            // Seed data para desenvolvimento
             await SeedDataAsync();
         }
 

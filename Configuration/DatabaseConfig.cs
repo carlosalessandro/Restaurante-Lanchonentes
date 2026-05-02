@@ -7,7 +7,6 @@ namespace Planalto.Configuration
 #if DEBUG
             return Path.Combine(FileSystem.AppDataDirectory, "restaurante.db3");
 #else
-            // Configurar para produção - MySQL
             return "Server=localhost;Database=restaurante;User=root;Password=sua_senha;";
 #endif
         }

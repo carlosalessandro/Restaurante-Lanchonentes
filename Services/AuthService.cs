@@ -67,7 +67,6 @@ namespace Planalto.Services
             var userId = await SecureStorage.GetAsync("user_id");
             if (!string.IsNullOrEmpty(userId))
             {
-                // Recuperar usuário do banco se necessário
                 return _currentUser;
             }
 

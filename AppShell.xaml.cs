@@ -8,12 +8,8 @@ namespace Planalto
         {
             InitializeComponent();
             
-            // Registrar rotas
             Routing.RegisterRoute("login", typeof(LoginPage));
             Routing.RegisterRoute("products", typeof(ProductListPage));
-            
-            // Iniciar na tela de login
-            Shell.Current.GoToAsync("//login");
         }
 
         private async void OnLogoutClicked(object sender, EventArgs e)
